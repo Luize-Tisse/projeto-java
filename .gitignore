@@ -1,0 +1,26 @@
+# Build outputin/
+
+# Generated data and logs
+/dados/
+/log/
+
+# IDE files
+.vscode/
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# OS files
+Thumbs.db
+Desktop.ini
+
+# Java class files
+*.class
+
+# Temporary files
+*.tmp
+*.log
+
+# Batch file output
+*.exe

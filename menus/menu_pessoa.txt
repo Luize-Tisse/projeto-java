@@ -1,0 +1,8 @@
+--- MENU PESSOAS ---
+1 - Cadastrar
+2 - Listar (ordenado por nome)
+3 - Buscar por codigo
+4 - Atualizar
+5 - Excluir
+0 - Voltar
+Escolha:

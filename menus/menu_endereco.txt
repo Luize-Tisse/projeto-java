@@ -1,0 +1,7 @@
+--- MENU ENDERECOS ---
+1 - Cadastrar para uma pessoa
+2 - Listar enderecos de uma pessoa
+3 - Atualizar
+4 - Excluir
+0 - Voltar
+Escolha:
