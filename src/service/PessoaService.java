@@ -63,10 +63,9 @@ public class PessoaService {
         List<Pessoa> resultado = new ArrayList<>();
 
         for (Pessoa pessoa : listaPessoas) {
-            boolean semFiltro = filtroNome == null;
-            boolean nomeContemFiltro = pessoa.getNome().toLowerCase().contains(filtroNome.toLowerCase());
-
-            if (semFiltro || nomeContemFiltro) {
+            if (filtroNome == null) {
+                resultado.add(pessoa);
+            } else if (pessoa.getNome().toLowerCase().contains(filtroNome.toLowerCase())) {
                 resultado.add(pessoa);
             }
         }
