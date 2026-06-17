@@ -6,7 +6,6 @@ import java.nio.file.*;
 import java.util.ArrayList;
 import java.util.List;
 
-// Utilitario simples para ler/escrever arquivos texto
 public class Arquivo {
 
     public static void garantirPasta(String caminho) {

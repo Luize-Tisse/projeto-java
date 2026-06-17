@@ -33,7 +33,6 @@ public class Pedido extends EntidadeBase {
 
     @Override
     public String paraCsv() {
-        // formato: codigo;codigoCliente;codigoEnderecoEntrega;item1|item2|item3
         String itensCsv = itens.stream()
             .map(ItemPedido::paraCsv)
             .collect(Collectors.joining("|"));

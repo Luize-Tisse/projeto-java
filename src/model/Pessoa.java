@@ -1,8 +1,5 @@
 package model;
 
-// ENCAPSULAMENTO: atributos privados + getters/setters
-// HERANCA: estende EntidadeBase
-// POLIMORFISMO: sobrescreve toString() e paraCsv()
 public class Pessoa extends EntidadeBase {
     private String nome;
     private TipoPessoa tipo;
@@ -23,7 +20,6 @@ public class Pessoa extends EntidadeBase {
 
     @Override
     public String paraCsv() {
-        // formato: codigo;nome;tipo
         return codigo + ";" + nome + ";" + tipo.name();
     }
 

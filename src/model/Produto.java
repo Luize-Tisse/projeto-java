@@ -30,7 +30,6 @@ public class Produto extends EntidadeBase {
 
     @Override
     public String paraCsv() {
-        // formato: codigo;descricao;custo;precoVenda;codigoFornecedor
         return codigo + ";" + descricao + ";" + custo + ";" + precoVenda + ";" + codigoFornecedor;
     }
 

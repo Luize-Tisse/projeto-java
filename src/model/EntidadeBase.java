@@ -1,6 +1,5 @@
 package model;
 
-// Classe abstrata base - exemplo de HERANCA e ABSTRACAO
 public abstract class EntidadeBase {
     protected int codigo;
 
@@ -18,6 +17,5 @@ public abstract class EntidadeBase {
         this.codigo = codigo;
     }
 
-    // metodo abstrato - cada filha sabe se serializar para CSV
     public abstract String paraCsv();
 }

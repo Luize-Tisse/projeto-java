@@ -10,69 +10,93 @@ import java.util.Comparator;
 import java.util.List;
 
 public class PessoaService {
-    private static final String ARQUIVO = "dados/pessoas.csv";
-    private final List<Pessoa> pessoas = new ArrayList<>();
+
+    private static final String ARQUIVO_PESSOAS = "dados/pessoas.csv";
+    private final List<Pessoa> listaPessoas = new ArrayList<>();
 
     public PessoaService() {
-        carregar();
+        carregarDoArquivo();
     }
 
-    private void carregar() {
-        pessoas.clear();
-        for (String linha : Arquivo.lerLinhas(ARQUIVO)) {
-            Pessoa p = Pessoa.deCsv(linha);
-            if (p != null) pessoas.add(p);
+    private void carregarDoArquivo() {
+        listaPessoas.clear();
+
+        for (String linha : Arquivo.lerLinhas(ARQUIVO_PESSOAS)) {
+            Pessoa pessoa = Pessoa.deCsv(linha);
+            if (pessoa != null) {
+                listaPessoas.add(pessoa);
+            }
         }
     }
 
-    private void salvar() {
+    private void salvarNoArquivo() {
         List<String> linhas = new ArrayList<>();
-        for (Pessoa p : pessoas) linhas.add(p.paraCsv());
-        Arquivo.escreverLinhas(ARQUIVO, linhas);
+
+        for (Pessoa pessoa : listaPessoas) {
+            linhas.add(pessoa.paraCsv());
+        }
+
+        Arquivo.escreverLinhas(ARQUIVO_PESSOAS, linhas);
     }
 
-    private int proximoCodigo() {
-        int max = 0;
-        for (Pessoa p : pessoas) if (p.getCodigo() > max) max = p.getCodigo();
-        return max + 1;
-    }
+    private int gerarProximoCodigo() {
+        int maiorCodigo = 0;
 
-    public Pessoa cadastrar(String nome, TipoPessoa tipo) {
-        Pessoa p = new Pessoa(proximoCodigo(), nome, tipo);
-        pessoas.add(p);
-        salvar();
-        Log.registrar("CADASTRO_PESSOA", p.paraCsv());
-        return p;
-    }
-
-    public List<Pessoa> listar(String filtroNome, String sortBy) {
-        List<Pessoa> resultado = new ArrayList<>();
-        for (Pessoa p : pessoas) {
-            if (filtroNome == null || p.getNome().toLowerCase().contains(filtroNome.toLowerCase())) {
-                resultado.add(p);
+        for (Pessoa pessoa : listaPessoas) {
+            if (pessoa.getCodigo() > maiorCodigo) {
+                maiorCodigo = pessoa.getCodigo();
             }
         }
 
-        if ("nome".equalsIgnoreCase(sortBy)) {
+        return maiorCodigo + 1;
+    }
+
+    public Pessoa cadastrar(String nome, TipoPessoa tipo) {
+        Pessoa pessoa = new Pessoa(gerarProximoCodigo(), nome, tipo);
+        listaPessoas.add(pessoa);
+        salvarNoArquivo();
+        Log.registrar("CADASTRO_PESSOA", pessoa.paraCsv());
+        return pessoa;
+    }
+
+    public List<Pessoa> listar(String filtroNome, String campoOrdenacao) {
+        List<Pessoa> resultado = new ArrayList<>();
+
+        for (Pessoa pessoa : listaPessoas) {
+            boolean semFiltro = filtroNome == null;
+            boolean nomeContemFiltro = pessoa.getNome().toLowerCase().contains(filtroNome.toLowerCase());
+
+            if (semFiltro || nomeContemFiltro) {
+                resultado.add(pessoa);
+            }
+        }
+
+        if ("nome".equalsIgnoreCase(campoOrdenacao)) {
             resultado.sort(Comparator.comparing(Pessoa::getNome, String.CASE_INSENSITIVE_ORDER));
-        } else if ("codigo".equalsIgnoreCase(sortBy)) {
+        } else if ("codigo".equalsIgnoreCase(campoOrdenacao)) {
             resultado.sort(Comparator.comparingInt(Pessoa::getCodigo));
         }
-        
+
         return resultado;
     }
 
     public Pessoa buscarPorCodigo(int codigo) {
-        for (Pessoa p : pessoas) if (p.getCodigo() == codigo) return p;
+        for (Pessoa pessoa : listaPessoas) {
+            if (pessoa.getCodigo() == codigo) {
+                return pessoa;
+            }
+        }
         return null;
     }
 
-    public boolean atualizar(Pessoa pAlterada) {
-        for (int i = 0; i < pessoas.size(); i++) {
-            if (pessoas.get(i).getCodigo() == pAlterada.getCodigo()) {
-                pessoas.set(i, pAlterada);
-                salvar();
-                Log.registrar("ATUALIZACAO_PESSOA", pAlterada.paraCsv());
+    public boolean atualizar(Pessoa pessoaAlterada) {
+        for (int indice = 0; indice < listaPessoas.size(); indice++) {
+            Pessoa pessoaNaLista = listaPessoas.get(indice);
+
+            if (pessoaNaLista.getCodigo() == pessoaAlterada.getCodigo()) {
+                listaPessoas.set(indice, pessoaAlterada);
+                salvarNoArquivo();
+                Log.registrar("ATUALIZACAO_PESSOA", pessoaAlterada.paraCsv());
                 return true;
             }
         }
@@ -80,11 +104,15 @@ public class PessoaService {
     }
 
     public boolean excluir(int codigo) {
-        Pessoa p = buscarPorCodigo(codigo);
-        if (p == null) return false;
-        pessoas.remove(p);
-        salvar();
-        Log.registrar("EXCLUSAO_PESSOA", p.paraCsv());
+        Pessoa pessoa = buscarPorCodigo(codigo);
+
+        if (pessoa == null) {
+            return false;
+        }
+
+        listaPessoas.remove(pessoa);
+        salvarNoArquivo();
+        Log.registrar("EXCLUSAO_PESSOA", pessoa.paraCsv());
         return true;
     }
 }

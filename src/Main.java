@@ -35,7 +35,7 @@ public class Main {
         }
     }
 
-    // --- MENU PESSOAS ---
+
     private static void menuPessoas() {
         while (true) {
             Menu.exibir("menus/menu_pessoa.txt");
@@ -114,7 +114,6 @@ public class Main {
         }
     }
 
-    // --- MENU ENDERECOS ---
     private static void menuEnderecos() {
         while (true) {
             Menu.exibir("menus/menu_endereco.txt");
@@ -186,7 +185,6 @@ public class Main {
         System.out.println(enderecoService.excluir(cod) ? "Excluido." : "Nao encontrado.");
     }
 
-    // --- MENU PRODUTOS ---
     private static void menuProdutos() {
         while (true) {
             Menu.exibir("menus/menu_produto.txt");
@@ -263,7 +261,6 @@ public class Main {
         System.out.println(produtoService.excluir(cod) ? "Excluido." : "Nao encontrado.");
     }
 
-    // --- MENU PEDIDOS ---
     private static void menuPedidos() {
         while (true) {
             Menu.exibir("menus/menu_pedido.txt");

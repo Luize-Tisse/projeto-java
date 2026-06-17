@@ -9,83 +9,120 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class EnderecoService {
-    private static final String ARQUIVO = "dados/enderecos.csv";
-    private final List<Endereco> enderecos = new ArrayList<>();
+
+    private static final String ARQUIVO_ENDERECOS = "dados/enderecos.csv";
+    private final List<Endereco> listaEnderecos = new ArrayList<>();
 
     public EnderecoService() {
-        carregar();
+        carregarDoArquivo();
     }
 
-    private void carregar() {
-        enderecos.clear();
-        for (String linha : Arquivo.lerLinhas(ARQUIVO)) {
-            Endereco e = Endereco.deCsv(linha);
-            if (e != null) enderecos.add(e);
+    private void carregarDoArquivo() {
+        listaEnderecos.clear();
+
+        for (String linha : Arquivo.lerLinhas(ARQUIVO_ENDERECOS)) {
+            Endereco endereco = Endereco.deCsv(linha);
+            if (endereco != null) {
+                listaEnderecos.add(endereco);
+            }
         }
     }
 
-    private void salvar() {
+    private void salvarNoArquivo() {
         List<String> linhas = new ArrayList<>();
-        for (Endereco e : enderecos) linhas.add(e.paraCsv());
-        Arquivo.escreverLinhas(ARQUIVO, linhas);
+
+        for (Endereco endereco : listaEnderecos) {
+            linhas.add(endereco.paraCsv());
+        }
+
+        Arquivo.escreverLinhas(ARQUIVO_ENDERECOS, linhas);
     }
 
-    private int proximoCodigo() {
-        int max = 0;
-        for (Endereco e : enderecos) if (e.getCodigo() > max) max = e.getCodigo();
-        return max + 1;
+    private int gerarProximoCodigo() {
+        int maiorCodigo = 0;
+
+        for (Endereco endereco : listaEnderecos) {
+            if (endereco.getCodigo() > maiorCodigo) {
+                maiorCodigo = endereco.getCodigo();
+            }
+        }
+
+        return maiorCodigo + 1;
     }
 
     public Endereco cadastrar(int codigoPessoa, TipoEndereco tipo, String cep,
                               String logradouro, String numero, String complemento,
                               String bairro, String cidade, String uf) {
-        Endereco e = new Endereco(proximoCodigo(), codigoPessoa, tipo, cep,
-                                  logradouro, numero, complemento, bairro, cidade, uf);
-        enderecos.add(e);
-        salvar();
-        Log.registrar("CADASTRO_ENDERECO", e.paraCsv());
-        return e;
+        Endereco endereco = new Endereco(gerarProximoCodigo(), codigoPessoa, tipo, cep,
+                logradouro, numero, complemento, bairro, cidade, uf);
+        listaEnderecos.add(endereco);
+        salvarNoArquivo();
+        Log.registrar("CADASTRO_ENDERECO", endereco.paraCsv());
+        return endereco;
     }
 
     public List<Endereco> listarPorPessoa(int codigoPessoa) {
-        List<Endereco> r = new ArrayList<>();
-        for (Endereco e : enderecos)
-            if (e.getCodigoPessoa() == codigoPessoa) r.add(e);
-        return r;
+        List<Endereco> enderecosDaPessoa = new ArrayList<>();
+
+        for (Endereco endereco : listaEnderecos) {
+            if (endereco.getCodigoPessoa() == codigoPessoa) {
+                enderecosDaPessoa.add(endereco);
+            }
+        }
+
+        return enderecosDaPessoa;
     }
 
     public Endereco buscarPorCodigo(int codigo) {
-        for (Endereco e : enderecos) if (e.getCodigo() == codigo) return e;
+        for (Endereco endereco : listaEnderecos) {
+            if (endereco.getCodigo() == codigo) {
+                return endereco;
+            }
+        }
         return null;
     }
 
-    public boolean atualizar(Endereco atualizado) {
-        Endereco atual = buscarPorCodigo(atualizado.getCodigo());
-        if (atual == null) return false;
-        atual.setTipo(atualizado.getTipo());
-        atual.setCep(atualizado.getCep());
-        atual.setLogradouro(atualizado.getLogradouro());
-        atual.setNumero(atualizado.getNumero());
-        atual.setComplemento(atualizado.getComplemento());
-        atual.setBairro(atualizado.getBairro());
-        atual.setCidade(atualizado.getCidade());
-        atual.setUf(atualizado.getUf());
-        salvar();
-        Log.registrar("ATUALIZACAO_ENDERECO", atual.paraCsv());
-        return true;
+    public boolean atualizar(Endereco enderecoAlterado) {
+        for (int indice = 0; indice < listaEnderecos.size(); indice++) {
+            Endereco enderecoNaLista = listaEnderecos.get(indice);
+
+            if (enderecoNaLista.getCodigo() == enderecoAlterado.getCodigo()) {
+                listaEnderecos.set(indice, enderecoAlterado);
+                salvarNoArquivo();
+                Log.registrar("ATUALIZACAO_ENDERECO", enderecoAlterado.paraCsv());
+                return true;
+            }
+        }
+        return false;
     }
 
     public boolean excluir(int codigo) {
-        Endereco e = buscarPorCodigo(codigo);
-        if (e == null) return false;
-        enderecos.remove(e);
-        salvar();
-        Log.registrar("EXCLUSAO_ENDERECO", e.paraCsv());
+        Endereco endereco = buscarPorCodigo(codigo);
+
+        if (endereco == null) {
+            return false;
+        }
+
+        listaEnderecos.remove(endereco);
+        salvarNoArquivo();
+        Log.registrar("EXCLUSAO_ENDERECO", endereco.paraCsv());
         return true;
     }
 
     public void excluirPorPessoa(int codigoPessoa) {
-        enderecos.removeIf(e -> e.getCodigoPessoa() == codigoPessoa);
-        salvar();
+        boolean removeuAlgum = false;
+
+        for (int indice = listaEnderecos.size() - 1; indice >= 0; indice--) {
+            Endereco endereco = listaEnderecos.get(indice);
+
+            if (endereco.getCodigoPessoa() == codigoPessoa) {
+                listaEnderecos.remove(indice);
+                removeuAlgum = true;
+            }
+        }
+
+        if (removeuAlgum) {
+            salvarNoArquivo();
+        }
     }
 }

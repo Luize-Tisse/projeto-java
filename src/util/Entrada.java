@@ -2,7 +2,6 @@ package util;
 
 import java.util.Scanner;
 
-// Wrapper simples sobre Scanner com validacoes basicas
 public class Entrada {
     private static final Scanner sc = new Scanner(System.in);
 

@@ -46,7 +46,7 @@ public class PedidoService {
     public List<Pedido> listar(String sortBy) {
         List<Pedido> resultado = new ArrayList<>(pedidos);
         if ("total".equalsIgnoreCase(sortBy)) {
-            resultado.sort((a, b) -> Double.compare(b.getMontanteTotal(), a.getMontanteTotal())); // Decrescente
+            resultado.sort((a, b) -> Double.compare(b.getMontanteTotal(), a.getMontanteTotal()));
         } else {
             resultado.sort((a, b) -> Integer.compare(a.getCodigo(), b.getCodigo()));
         }
