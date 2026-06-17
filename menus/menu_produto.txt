@@ -1,0 +1,9 @@
+--- CADASTRO DE PRODUTOS ---
+1. Cadastrar Produto
+2. Listar Produtos
+3. Buscar Produto
+4. Atualizar Produto
+5. Excluir Produto
+0. Voltar
+----------------------------
+Escolha uma opcao: 

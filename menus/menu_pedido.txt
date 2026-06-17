@@ -1,0 +1,8 @@
+--- PEDIDOS DE VENDA ---
+1. Novo Pedido
+2. Listar Pedidos
+3. Ver Detalhes do Pedido
+4. Excluir Pedido
+0. Voltar
+------------------------
+Escolha uma opcao: 

@@ -1,8 +1,10 @@
 ========================================
-        SISTEMA DE CADASTRO
+        SISTEMA DE GESTAO
 ========================================
 1 - Pessoas
 2 - Enderecos
+3 - Produtos
+4 - Pedidos
 0 - Sair
 ========================================
-Escolha uma opcao:
+Escolha uma opcao: 

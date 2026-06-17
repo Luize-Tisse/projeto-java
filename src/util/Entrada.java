@@ -30,6 +30,30 @@ public class Entrada {
         }
     }
 
+    public static double decimal(String rotulo) {
+        while (true) {
+            String v = texto(rotulo).replace(",", ".");
+            try {
+                double d = Double.parseDouble(v);
+                if (d < 0) {
+                    System.out.println("O valor nao pode ser negativo.");
+                    continue;
+                }
+                return d;
+            } catch (NumberFormatException e) {
+                System.out.println("Valor decimal invalido. Tente novamente.");
+            }
+        }
+    }
+
+    public static int inteiroPositivo(String rotulo) {
+        while (true) {
+            int v = inteiro(rotulo);
+            if (v > 0) return v;
+            System.out.println("O valor deve ser um numero inteiro positivo.");
+        }
+    }
+
     public static String cep(String rotulo) {
         while (true) {
             String v = textoObrigatorio(rotulo).replaceAll("[^0-9]", "");

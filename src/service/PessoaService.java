@@ -45,10 +45,21 @@ public class PessoaService {
         return p;
     }
 
-    public List<Pessoa> listarOrdenadoPorNome() {
-        List<Pessoa> copia = new ArrayList<>(pessoas);
-        copia.sort(Comparator.comparing(Pessoa::getNome, String.CASE_INSENSITIVE_ORDER));
-        return copia;
+    public List<Pessoa> listar(String filtroNome, String sortBy) {
+        List<Pessoa> resultado = new ArrayList<>();
+        for (Pessoa p : pessoas) {
+            if (filtroNome == null || p.getNome().toLowerCase().contains(filtroNome.toLowerCase())) {
+                resultado.add(p);
+            }
+        }
+
+        if ("nome".equalsIgnoreCase(sortBy)) {
+            resultado.sort(Comparator.comparing(Pessoa::getNome, String.CASE_INSENSITIVE_ORDER));
+        } else if ("codigo".equalsIgnoreCase(sortBy)) {
+            resultado.sort(Comparator.comparingInt(Pessoa::getCodigo));
+        }
+        
+        return resultado;
     }
 
     public Pessoa buscarPorCodigo(int codigo) {
@@ -56,14 +67,16 @@ public class PessoaService {
         return null;
     }
 
-    public boolean atualizar(int codigo, String novoNome, TipoPessoa novoTipo) {
-        Pessoa p = buscarPorCodigo(codigo);
-        if (p == null) return false;
-        p.setNome(novoNome);
-        p.setTipo(novoTipo);
-        salvar();
-        Log.registrar("ATUALIZACAO_PESSOA", p.paraCsv());
-        return true;
+    public boolean atualizar(Pessoa pAlterada) {
+        for (int i = 0; i < pessoas.size(); i++) {
+            if (pessoas.get(i).getCodigo() == pAlterada.getCodigo()) {
+                pessoas.set(i, pAlterada);
+                salvar();
+                Log.registrar("ATUALIZACAO_PESSOA", pAlterada.paraCsv());
+                return true;
+            }
+        }
+        return false;
     }
 
     public boolean excluir(int codigo) {
